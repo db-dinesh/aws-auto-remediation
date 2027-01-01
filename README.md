@@ -34,13 +34,13 @@ Problem: An S3 bucket was made public. Anyone on the internet can see the files.
 How it works: EventBridge sees the bucket change. It starts Lambda. Lambda turns on Block Public Access, so the bucket becomes private again.
 
 Before:
-![S3 before](screenshots/s3-1-before.png)
+![S3 before](screenshots/s3-before.png)
 
 Action:
-![S3 action](screenshots/s3-2-action.png)
+![S3 action](screenshots/s3-action.png)
 
 After:
-![S3 after](screenshots/s3-3-after.png)
+![S3 after](screenshots/s3-after.png)
 
 ### 2. Open security group
 
@@ -49,13 +49,13 @@ Problem: A security group allowed access from everywhere (0.0.0.0/0), for exampl
 How it works: EventBridge sees the new rule. It starts Lambda. Lambda removes the open rule, so the server is safe again.
 
 Before:
-![SG before](screenshots/sg-1-before.png)
+![SG before](screenshots/sg-before.png)
 
 Action:
-![SG action](screenshots/sg-2-action.png)
+![SG action](screenshots/sg-action.png)
 
 After:
-![SG after](screenshots/sg-3-after.png)
+![SG after](screenshots/sg-after.png)
 
 ### 3. CloudTrail stopped
 
@@ -64,13 +64,13 @@ Problem: CloudTrail logging was stopped. Without logs, we cannot see who did wha
 How it works: EventBridge sees the stop event. It starts Lambda. Lambda starts CloudTrail logging again.
 
 Before:
-![CloudTrail before](screenshots/ct-1-before.png)
+![CloudTrail before](screenshots/cloudtrail-before.png)
 
 Action:
-![CloudTrail action](screenshots/ct-2-action.png)
+![CloudTrail action](screenshots/cloudtrail-action.png)
 
 After:
-![CloudTrail after](screenshots/ct-3-after.png)
+![CloudTrail after](screenshots/cloudtrail-after.png)
 
 ### 4. IAM user without MFA
 
@@ -79,13 +79,13 @@ Problem: An IAM user did not have MFA. If the password is stolen, anyone can log
 How it works: Lambda checks the IAM users. If a user has no MFA, Lambda [sends an email alert / removes console access]. Change this line to what your code really does.
 
 Before:
-![IAM before](screenshots/iam-1-before.png)
+![IAM before](screenshots/iam-before.png)
 
 Action:
-![IAM action](screenshots/iam-2-action.png)
+![IAM action](screenshots/iam-action.png)
 
 After:
-![IAM after](screenshots/iam-3-after.png)
+![IAM after](screenshots/iam-after.png)
 
 ## Skills shown in this project
 
